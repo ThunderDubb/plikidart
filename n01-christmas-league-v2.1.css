@@ -1,0 +1,723 @@
+@charset "UTF-8";
+
+/*
+ * N01 CHRISTMAS LEAGUE — czytelny motyw świąteczny
+ * Wersja: 2.1 — Snowfall & Sleigh Edition
+ *
+ * Założenia:
+ * - działa jako dodatkowy arkusz CSS w N01;
+ * - nie zmienia wymiarów ani logiki tabel, drabinek i terminarza;
+ * - nie wymaga obrazów, fontów ani innych zewnętrznych zasobów;
+ * - zawiera śnieg, lampki oraz przelot reniferów, sań i Mikołaja;
+ * - wyróżnia oznaczenia Marker/Scorer, jeśli N01 udostępnia je w HTML;
+ * - najważniejsze dane pozostają czytelne także na telefonie.
+ */
+
+:root {
+  color-scheme: dark;
+  --xmas-bg: #071b14;
+  --xmas-bg-deep: #03100c;
+  --xmas-panel: rgba(10, 43, 31, 0.94);
+  --xmas-panel-alt: rgba(17, 60, 43, 0.88);
+  --xmas-green: #0f5132;
+  --xmas-green-light: #20865a;
+  --xmas-red: #9e1b32;
+  --xmas-red-light: #c9364f;
+  --xmas-gold: #f1cf76;
+  --xmas-gold-strong: #ffd86a;
+  --xmas-text: #fffdf5;
+  --xmas-muted: #cfddd5;
+  --xmas-border: rgba(241, 207, 118, 0.58);
+  --xmas-line: rgba(255, 255, 255, 0.15);
+  --xmas-focus: #ffffff;
+  --xmas-shadow: rgba(0, 0, 0, 0.42);
+}
+
+/* =========================================================
+   1. TŁO I TYPOGRAFIA
+   ========================================================= */
+
+html {
+  min-height: 100%;
+  background-color: var(--xmas-bg-deep) !important;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--xmas-text) !important;
+  background-color: var(--xmas-bg) !important;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(255,255,255,.78) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 78% 30%, rgba(255,255,255,.52) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 34% 76%, rgba(255,255,255,.34) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 91% 82%, rgba(241,207,118,.34) 0 1px, transparent 1.8px),
+    linear-gradient(145deg, #03100c 0%, #0a2d20 48%, #071b14 100%) !important;
+  background-size: 89px 89px, 127px 127px, 163px 163px, 211px 211px, 100% 100% !important;
+  background-attachment: fixed !important;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif !important;
+  line-height: 1.45;
+  overflow-x: auto;
+  padding-top: 22px !important;
+  box-sizing: border-box;
+}
+
+body,
+body table,
+body td,
+body th,
+body p,
+body li,
+body label,
+body span,
+body div {
+  text-shadow: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.title,
+[class~="title"] {
+  color: var(--xmas-gold-strong) !important;
+  text-shadow: 0 2px 8px rgba(0,0,0,.55);
+}
+
+h1,
+.page-title,
+#title {
+  letter-spacing: .02em;
+}
+
+small,
+.text-muted,
+.muted,
+[class~="muted"],
+[class~="secondary"] {
+  color: var(--xmas-muted) !important;
+}
+
+/* =========================================================
+   2. GŁÓWNE PANELE N01
+   ========================================================= */
+
+main,
+[role="main"],
+#main,
+.main,
+#content,
+.content,
+#container,
+.container,
+.panel,
+.box,
+.card,
+.modal-content,
+.ui-dialog,
+.ui-widget-content {
+  color: var(--xmas-text) !important;
+  border-color: var(--xmas-border) !important;
+}
+
+.panel,
+.box,
+.card,
+.modal-content,
+.ui-dialog,
+.ui-widget-content {
+  background-color: var(--xmas-panel) !important;
+  box-shadow: 0 10px 28px var(--xmas-shadow);
+}
+
+/* Elegancka złota linia pod głównym tytułem, bez zmiany układu. */
+body > h1,
+body > header,
+#header,
+.header {
+  border-bottom-color: var(--xmas-border) !important;
+}
+
+/* =========================================================
+   3. NAWIGACJA, ZAKŁADKI I LINKI
+   ========================================================= */
+
+a,
+a:visited {
+  color: #f7de98 !important;
+  text-decoration-color: rgba(247, 222, 152, .55) !important;
+}
+
+a:hover,
+a:focus {
+  color: #ffffff !important;
+  text-decoration-color: var(--xmas-gold-strong) !important;
+}
+
+nav a,
+#menu a,
+.menu a,
+.tabs a,
+.tab a,
+[role="tab"],
+.ui-tabs-nav a {
+  display: inline-block;
+  color: var(--xmas-text) !important;
+  background-color: var(--xmas-green) !important;
+  border: 1px solid var(--xmas-border) !important;
+  border-radius: 7px;
+  padding: .42em .75em;
+  text-decoration: none !important;
+  box-shadow: 0 2px 7px rgba(0,0,0,.25);
+}
+
+nav a:hover,
+#menu a:hover,
+.menu a:hover,
+.tabs a:hover,
+.tab a:hover,
+[role="tab"]:hover,
+.ui-tabs-nav a:hover {
+  background-color: var(--xmas-green-light) !important;
+}
+
+.active,
+.selected,
+.current,
+[aria-current="page"],
+[aria-selected="true"],
+.ui-tabs-active a {
+  color: var(--xmas-text) !important;
+  background-color: var(--xmas-red) !important;
+  border-color: var(--xmas-gold) !important;
+}
+
+/* =========================================================
+   4. TABELE: KLASYFIKACJA, TERMINARZ, WYNIKI, STATYSTYKI
+   ========================================================= */
+
+table {
+  color: var(--xmas-text) !important;
+  background-color: rgba(3, 16, 12, .66) !important;
+  border-color: var(--xmas-border) !important;
+  box-shadow: 0 6px 20px rgba(0,0,0,.24);
+}
+
+caption {
+  color: var(--xmas-gold-strong) !important;
+  background-color: var(--xmas-red) !important;
+  border: 1px solid var(--xmas-border) !important;
+  font-weight: 700;
+  padding: .55em .75em;
+}
+
+th,
+thead td,
+.thead,
+.table-header,
+.ui-widget-header {
+  color: var(--xmas-gold-strong) !important;
+  background-color: #712035 !important;
+  background-image: linear-gradient(180deg, #a0273d 0%, #71182b 100%) !important;
+  border-color: var(--xmas-border) !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.6);
+}
+
+td,
+th {
+  border-color: var(--xmas-line) !important;
+}
+
+tbody > tr:nth-child(odd) > td {
+  background-color: rgba(8, 37, 27, .82) !important;
+}
+
+tbody > tr:nth-child(even) > td {
+  background-color: rgba(18, 65, 46, .78) !important;
+}
+
+tbody > tr:hover > td {
+  background-color: rgba(143, 31, 51, .58) !important;
+}
+
+/* Pierwsza kolumna i wartości liczbowe pozostają wyraźne. */
+tbody > tr > td:first-child {
+  border-left-color: var(--xmas-border) !important;
+}
+
+.score,
+[class~="score"],
+.points,
+.legs,
+.sets,
+.rank,
+.position {
+  color: var(--xmas-text) !important;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.winner,
+[class~="winner"],
+.first,
+.champion {
+  color: var(--xmas-gold-strong) !important;
+  font-weight: 800 !important;
+}
+
+.live,
+[class~="live"],
+.status-live {
+  color: #ffffff !important;
+  background-color: var(--xmas-red) !important;
+}
+
+/* =========================================================
+   5. PRZYCISKI I FORMULARZE
+   ========================================================= */
+
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+.btn,
+.button,
+[role="button"],
+.ui-button {
+  color: var(--xmas-text) !important;
+  background-color: var(--xmas-red) !important;
+  background-image: linear-gradient(180deg, var(--xmas-red-light), var(--xmas-red)) !important;
+  border: 1px solid var(--xmas-gold) !important;
+  border-radius: 7px !important;
+  box-shadow: 0 3px 9px rgba(0,0,0,.32);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover,
+input[type="button"]:hover,
+input[type="submit"]:hover,
+input[type="reset"]:hover,
+.btn:hover,
+.button:hover,
+[role="button"]:hover,
+.ui-button:hover {
+  color: #ffffff !important;
+  background-color: var(--xmas-green-light) !important;
+  background-image: linear-gradient(180deg, #2a9668, #12603e) !important;
+  border-color: var(--xmas-gold-strong) !important;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="password"],
+input[type="search"],
+input[type="email"],
+select,
+textarea {
+  color: var(--xmas-text) !important;
+  background-color: #061a13 !important;
+  border: 1px solid var(--xmas-border) !important;
+  border-radius: 5px !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #aebfb6 !important;
+  opacity: 1;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--xmas-focus) !important;
+  outline-offset: 2px !important;
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+  opacity: .58;
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   6. OKNA DIALOGOWE I KOMUNIKATY
+   ========================================================= */
+
+.ui-dialog-titlebar,
+.modal-header,
+.dialog-header {
+  color: var(--xmas-gold-strong) !important;
+  background-color: var(--xmas-red) !important;
+  border-color: var(--xmas-border) !important;
+}
+
+.alert,
+.notice,
+.message,
+.info {
+  color: var(--xmas-text) !important;
+  background-color: rgba(18, 72, 50, .95) !important;
+  border-color: var(--xmas-gold) !important;
+}
+
+.error,
+.danger,
+.warning {
+  color: #ffffff !important;
+  background-color: rgba(143, 31, 51, .95) !important;
+  border-color: var(--xmas-gold) !important;
+}
+
+hr {
+  border-color: var(--xmas-border) !important;
+}
+
+
+/* =========================================================
+   7. ŚWIĄTECZNE ANIMACJE
+   Wszystkie warstwy ignorują kliknięcia i nie zasłaniają danych.
+   ========================================================= */
+
+/* Girlanda z migającymi lampkami. */
+html::before {
+  content: "";
+  position: fixed;
+  z-index: 2147483646;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 19px;
+  pointer-events: none;
+  background-color: rgba(3, 16, 12, .96);
+  background-image:
+    linear-gradient(to bottom, transparent 0 4px, #223b31 4px 6px, transparent 6px),
+    radial-gradient(circle at 6px 11px, #ff3855 0 4px, transparent 4.7px),
+    radial-gradient(circle at 18px 11px, #ffd84f 0 4px, transparent 4.7px),
+    radial-gradient(circle at 30px 11px, #58c8ff 0 4px, transparent 4.7px),
+    radial-gradient(circle at 42px 11px, #59e391 0 4px, transparent 4.7px);
+  background-size: 100% 19px, 48px 19px, 48px 19px, 48px 19px, 48px 19px;
+  background-repeat: no-repeat, repeat-x, repeat-x, repeat-x, repeat-x;
+  border-bottom: 1px solid rgba(241, 207, 118, .5);
+  box-shadow: 0 2px 10px rgba(0,0,0,.6);
+  animation: n01LightsTwinkle 1.35s steps(2, end) infinite;
+}
+
+/* Śnieg: kilka prędkości i wielkości w jednej lekkiej warstwie. */
+body::before {
+  content: "";
+  position: fixed;
+  z-index: 2147483600;
+  inset: -140px 0 0;
+  pointer-events: none;
+  opacity: .82;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.98) 0 2px, transparent 2.7px),
+    radial-gradient(circle, rgba(255,255,255,.82) 0 1.4px, transparent 2.1px),
+    radial-gradient(circle, rgba(225,245,255,.72) 0 1px, transparent 1.7px),
+    radial-gradient(circle, rgba(255,244,205,.58) 0 1.7px, transparent 2.3px);
+  background-size: 73px 89px, 119px 137px, 173px 191px, 227px 251px;
+  background-position: 0 0, 37px -53px, 81px -97px, 17px -131px;
+  will-change: background-position;
+  animation: n01SnowFall 15s linear infinite;
+}
+
+/* Renifery, sanie i Mikołaj przelatują nad treścią. */
+body::after {
+  content: "🦌  🦌  🦌  🛷  🎅";
+  position: fixed;
+  z-index: 2147483645;
+  top: 30px;
+  left: 0;
+  width: max-content;
+  pointer-events: none;
+  color: #ffffff;
+  font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+  font-size: clamp(25px, 3.2vw, 44px);
+  line-height: 1;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  filter: drop-shadow(0 3px 3px rgba(0,0,0,.72));
+  will-change: transform;
+  animation: n01SleighFlight 17s linear infinite;
+}
+
+@keyframes n01LightsTwinkle {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1.18) saturate(1.18) drop-shadow(0 0 5px rgba(255,216,79,.82));
+  }
+  50% {
+    opacity: .72;
+    filter: brightness(.82) saturate(1.05) drop-shadow(0 0 2px rgba(88,200,255,.5));
+  }
+}
+
+@keyframes n01SnowFall {
+  from {
+    background-position: 0 -140px, 37px -220px, 81px -300px, 17px -390px;
+  }
+  to {
+    background-position: 38px 820px, -49px 660px, 143px 980px, -71px 760px;
+  }
+}
+
+@keyframes n01SleighFlight {
+  0% {
+    transform: translate3d(112vw, 2px, 0) rotate(-2deg);
+  }
+  44% {
+    transform: translate3d(42vw, 14px, 0) rotate(1deg);
+  }
+  100% {
+    transform: translate3d(-560px, 0, 0) rotate(-2deg);
+  }
+}
+
+/* =========================================================
+   8. OSOBA Z 3. MIEJSCA GRUPY LICZY FAZĘ PUCHAROWĄ
+   N01 pokazuje np. "Marker: Jan Kowalski" przy meczu. Motyw
+   zamienia ten element w czytelną złotą plakietkę. Sama reguła
+   przydziału musi być ustawiona w N01: 3. miejsce grupy = marker.
+   ========================================================= */
+
+.scorer,
+.marker,
+.chalker,
+.match-marker,
+.match-scorer,
+.marker-name,
+.scorer-name,
+[class*="scorer" i],
+[class*="match-marker" i],
+[class*="marker-name" i],
+[class*="chalker" i],
+[id*="scorer" i],
+[id*="match-marker" i],
+[data-scorer],
+[data-marker],
+[title*="Marker:" i],
+[title*="Scorer:" i] {
+  display: inline-block !important;
+  margin: .2em .25em !important;
+  padding: .24em .58em !important;
+  color: #201607 !important;
+  background: linear-gradient(180deg, #fff1ad 0%, #f1cf76 100%) !important;
+  border: 1px solid #fff2ad !important;
+  border-radius: 999px !important;
+  box-shadow: 0 2px 7px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.75) !important;
+  font-size: .82em !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+  white-space: nowrap;
+  vertical-align: middle;
+  text-shadow: none !important;
+}
+
+.scorer::before,
+.marker::before,
+.chalker::before,
+.match-marker::before,
+.match-scorer::before,
+.marker-name::before,
+.scorer-name::before,
+[class*="scorer" i]::before,
+[class*="match-marker" i]::before,
+[class*="marker-name" i]::before,
+[class*="chalker" i]::before,
+[id*="scorer" i]::before,
+[id*="match-marker" i]::before,
+[data-scorer]::before,
+[data-marker]::before,
+[title*="Marker:" i]::before,
+[title*="Scorer:" i]::before {
+  content: "✍️ ";
+}
+
+.scorer::after,
+.marker::after,
+.chalker::after,
+.match-marker::after,
+.match-scorer::after,
+.marker-name::after,
+.scorer-name::after,
+[class*="scorer" i]::after,
+[class*="match-marker" i]::after,
+[class*="marker-name" i]::after,
+[class*="chalker" i]::after,
+[id*="scorer" i]::after,
+[id*="match-marker" i]::after,
+[data-scorer]::after,
+[data-marker]::after,
+[title*="Marker:" i]::after,
+[title*="Scorer:" i]::after {
+  content: " · liczy fazę pucharową";
+  font-weight: 700;
+}
+
+/* Obsługa elementu, w którym N01 zapisuje nazwisko wyłącznie w atrybucie. */
+[data-marker]:empty::before {
+  content: "✍️ " attr(data-marker) " · liczy fazę pucharową";
+}
+
+[data-scorer]:empty::before {
+  content: "✍️ " attr(data-scorer) " · liczy fazę pucharową";
+}
+
+[data-marker]:empty::after,
+[data-scorer]:empty::after {
+  content: "";
+}
+
+/*
+ * Haki dla wiersza zawodnika z Rank = 3. N01 może wystawić klasę
+ * lub atrybut; dołączony plik n01-rank3-marker-v1.1.user.js dodaje klasę
+ * automatycznie, gdy publiczny HTML nie zawiera takiego oznaczenia.
+ */
+.n01-rank3-marker,
+.rank-3,
+.rank3,
+[data-rank="3"] {
+  position: relative;
+}
+
+.n01-rank3-marker > td,
+.rank-3 > td,
+.rank3 > td,
+[data-rank="3"] > td {
+  border-top-color: rgba(241, 207, 118, .72) !important;
+  border-bottom-color: rgba(241, 207, 118, .72) !important;
+}
+
+.n01-rank3-marker-badge {
+  display: inline-block !important;
+  margin-left: .55em !important;
+  padding: .2em .55em !important;
+  color: #201607 !important;
+  background: linear-gradient(180deg, #fff1ad 0%, #f1cf76 100%) !important;
+  border: 1px solid #fff2ad !important;
+  border-radius: 999px !important;
+  box-shadow: 0 2px 7px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.75) !important;
+  font-size: .78em !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+  white-space: nowrap;
+  vertical-align: middle;
+  text-shadow: none !important;
+}
+
+/* =========================================================
+   9. TELEFONY I MAŁE EKRANY
+   ========================================================= */
+
+@media (max-width: 720px) {
+  body {
+    font-size: 14px !important;
+    background-size: 76px 76px, 109px 109px, 143px 143px, 181px 181px, 100% 100% !important;
+  }
+
+  h1 {
+    font-size: 1.55rem !important;
+  }
+
+  h2 {
+    font-size: 1.25rem !important;
+  }
+
+  nav a,
+  #menu a,
+  .menu a,
+  .tabs a,
+  .tab a,
+  [role="tab"] {
+    padding: .5em .62em;
+  }
+
+  th,
+  td {
+    padding: .38em .45em;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    min-height: 36px;
+  }
+
+  body::after {
+    top: 28px;
+    font-size: 27px;
+    animation-duration: 14s;
+  }
+
+  body::before {
+    opacity: .67;
+  }
+}
+
+/* =========================================================
+   10. DOSTĘPNOŚĆ I DRUK
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html::before {
+    animation: none !important;
+  }
+
+  body::before {
+    animation: none !important;
+    opacity: .32;
+  }
+
+  body::after {
+    display: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media print {
+  html::before,
+  body::before,
+  body::after {
+    display: none !important;
+  }
+
+  html,
+  body {
+    color: #111111 !important;
+    background: #ffffff !important;
+  }
+
+  table,
+  th,
+  td,
+  tr,
+  tbody > tr:nth-child(odd) > td,
+  tbody > tr:nth-child(even) > td {
+    color: #111111 !important;
+    background: #ffffff !important;
+    border-color: #777777 !important;
+    box-shadow: none !important;
+  }
+
+  a,
+  a:visited {
+    color: #111111 !important;
+  }
+}
