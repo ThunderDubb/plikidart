@@ -1,0 +1,323 @@
+@charset "UTF-8";
+/* ==========================================================================
+   KALISKA LIGA DARTA - ciemny motyw n01 (czern + zloto)
+   Plik zastepuje n10marker.css: etykieta MARKER jest w sekcji 5.
+   Motyw zmienia tylko kolory. Nie rusza szerokosci, wysokosci ani ukladu
+   tabel i drabinki.
+   ========================================================================== */
+
+/* 1. KOLORY - najczesciej wystarczy zmienic cos tylko tutaj ---------------- */
+body {
+  --kld-bg:       #080808;  /* tlo strony */
+  --kld-panel:    #151515;  /* tabele i karty meczow */
+  --kld-head:     #202020;  /* naglowki tabel */
+  --kld-line:     #383838;  /* linie tabel */
+  --kld-text:     #f2f2f2;  /* tekst */
+  --kld-muted:    #a8a8a8;  /* srednie, opisy */
+  --kld-gold:     #e0b23c;  /* zwyciezca meczu, akcenty */
+  --kld-gold-lt:  #f3d677;  /* naglowki kolumn */
+  --kld-gold-bg:  #33290f;  /* tlo wyniku zwyciezcy */
+  --kld-advance:  #8be28b;  /* awans z grupy: miejsca 1 i 2 */
+  --kld-marker:   #9a2635;  /* etykieta MARKER: miejsce 3 */
+  --kld-bracket:  #8a8a8a;  /* linie drabinki */
+
+  /* zmienne uzywane przez samo n01 */
+  --back-color: #080808;
+  --surface-color: #151515;
+  --subtle-color: #202020;
+  --hover-color: #292929;
+  --active-color: #353535;
+  --border-color: #383838;
+  --text-color: #f2f2f2;
+  --subtext-color: #a8a8a8;
+  --muted-color: #a8a8a8;
+  --accent-color: #e0b23c;
+  --accent-light-color: #f3d677;
+  --bracket-line-color: #8a8a8a !important;
+  --surface-text: #f2f2f2;
+  --line-color: #383838;
+  --none-color: #0c0c0c;
+  --match-color: #33290f;
+  --match-hover-color: #4a3b15;
+  --match-text-color: #f3d677;
+  --wait-color: #2a2a2a;
+  --in-game-color: #6d1a26;
+}
+
+/* 2. STRONA, NAGLOWEK, FORMULARZE ------------------------------------------ */
+html {
+  background-color: #080808 !important;
+  color-scheme: dark;
+}
+body {
+  background-color: var(--kld-bg) !important;
+  color: var(--kld-text) !important;
+}
+header {
+  background: #111 !important;
+  color: var(--kld-text) !important;
+  border-bottom: 1px solid var(--kld-gold) !important;
+}
+header table, header tr, header td {
+  background: transparent !important;
+  color: var(--kld-text) !important;
+}
+hr { border-color: var(--kld-line); }
+a { color: var(--kld-gold-lt); }
+a:hover { color: #fff; }
+
+button, input[type="button"], input[type="submit"] {
+  background-color: var(--kld-head);
+  color: var(--kld-text);
+  border: 1px solid #5a5a5a;
+}
+button:hover, input[type="button"]:hover, input[type="submit"]:hover {
+  color: var(--kld-gold-lt);
+  border-color: var(--kld-gold);
+}
+input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]),
+select, textarea {
+  background-color: var(--kld-panel) !important;
+  color: var(--kld-text) !important;
+  border-color: #5a5a5a !important;
+}
+input[type="checkbox"], input[type="radio"] { accent-color: var(--kld-gold); }
+:focus-visible { outline: 2px solid var(--kld-gold); outline-offset: 1px; }
+
+/* 3. TABELE GRUP ------------------------------------------------------------ */
+table:has(.rr_player) th {
+  background-color: var(--kld-head) !important;
+  color: var(--kld-gold-lt) !important;
+  border-color: var(--kld-line) !important;
+}
+.rr_player > td {
+  background-color: var(--kld-panel) !important;
+  color: var(--kld-text) !important;
+  border-color: var(--kld-line) !important;
+}
+.rr_player .t_avg,
+.rr_player .rr_result span { color: var(--kld-muted) !important; }
+.rr_player > td.rr_result:hover { background-color: #292929 !important; }
+
+/* pole "sam ze soba" */
+.rr_player > td.rr_none { background: #0c0c0c !important; }
+
+/* mecz gotowy do rozegrania */
+.rr_player > td.rr_available {
+  background-color: var(--kld-gold-bg) !important;
+  box-shadow: inset 0 0 0 1px var(--kld-gold) !important;
+}
+.rr_player > td.rr_result .rr_idx { color: var(--kld-gold-lt) !important; }
+
+/* mecz w trakcie */
+.rr_player > td.in_the_game {
+  background-color: #6d1a26 !important;
+  color: #fff !important;
+  font-weight: 700;
+}
+.rr_player > td.in_the_game span { color: #fff !important; }
+
+/* 4. AWANS Z GRUPY - miejsca 1 i 2 na zielono -------------------------------- */
+.rr_player:is([data-rank="1"], [data-rank="2"])
+  :is(.rr_no, .rr_name, .rr_name .entry_name, .rr_name .t_avg, .rr_rank) {
+  color: var(--kld-advance) !important;
+}
+
+/* 5. MARKER - miejsce 3 w grupie --------------------------------------------- */
+.rr_player[data-rank="3"] > td:nth-child(2)::after {
+  content: "MARKER w fazie pucharowej";
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 7px;
+  padding: 3px 5px;
+  border-radius: 3px;
+  background-color: var(--kld-marker);
+  color: #fff;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 9px;
+  line-height: 1.25;
+}
+
+/* 6. DRABINKA ----------------------------------------------------------------- */
+.t_table_head_container { background-color: var(--kld-bg) !important; }
+
+.t_item_container {
+  background-color: var(--kld-panel) !important;
+  box-shadow: 0 0 0 1px var(--kld-line) !important;
+}
+.t_item,
+.t_item :is(.t_no, .t_name, .t_result) {
+  background-color: var(--kld-panel) !important;
+  color: var(--kld-text) !important;
+  border-color: var(--kld-line) !important;
+}
+.t_item .entry_name { color: inherit !important; }
+.t_item .t_avg { color: var(--kld-muted) !important; }
+
+/* zwyciezca */
+.t_item.win :is(.t_no, .t_name, .t_result) { color: var(--kld-gold) !important; }
+.t_item.win .t_result {
+  background-color: var(--kld-gold-bg) !important;
+  font-weight: 700;
+}
+
+/* mecz gotowy do gry, oczekujacy i w trakcie */
+.t_item.match_button:not(.fix_game, .win, .lose) :is(.t_no, .t_name, .t_result) {
+  background-color: var(--kld-gold-bg) !important;
+}
+.t_item.wait_button:not(.fix_game, .win, .lose) :is(.t_no, .t_name, .t_result) {
+  background-color: #2a2a2a !important;
+}
+.t_item.in_the_game:not(.win, .lose) :is(.t_no, .t_name, .t_result) {
+  background-color: #6d1a26 !important;
+  color: #fff !important;
+}
+.t_item.t_placeholder .t_name { color: var(--kld-muted) !important; }
+
+/* linie: tylko kolor, grubosc i polozenie zostaja z n01 */
+:is(.t_l3, .t_l4, .t_r1) { border-color: var(--kld-bracket) !important; }
+
+/* marker / przegrany pod meczem */
+.t_memo { color: var(--kld-muted) !important; }
+
+/* 7. STATYSTYKI, LISTA I TABELA LIGOWA ---------------------------------------- */
+:is(#rank_list, #entry_list, .lg_table) th {
+  background-color: var(--kld-head) !important;
+  color: var(--kld-gold-lt) !important;
+  border-color: var(--kld-line) !important;
+}
+:is(#rank_list, #entry_list, .lg_table) tbody td {
+  background-color: var(--kld-panel) !important;
+  color: var(--kld-text) !important;
+  border-color: var(--kld-line) !important;
+}
+:is(#rank_list, #entry_list, .lg_table) tbody tr:nth-child(even) td {
+  background-color: #1d1d1d !important;
+}
+
+/* 8. EKRAN LICZENIA MECZU ----------------------------------------------------- */
+body:has(#score_table) {
+  --color: #111 !important;
+  background: var(--kld-bg) !important;
+  color: #14213d !important;  /* na wypadek okienek z bialym tlem z n01 */
+}
+body:has(#score_table) #header, body:has(#score_table) #header td, body:has(#score_table) #header div, body:has(#score_table) #title, body:has(#score_table) #legs,
+body:has(#score_table) .player_name, body:has(#score_table) .name_text { color: var(--kld-text) !important; }
+body:has(#score_table) #header #legs { color: var(--kld-gold) !important; font-weight: 700; }
+
+/* tabela wynikow */
+body:has(#score_table) .score_table, body:has(#score_table) #score_table { background-color: var(--kld-panel) !important; }
+body:has(#score_table) .score_table :is(th, td), body:has(#score_table) #score_table :is(th, td) {
+  background-color: var(--kld-panel) !important;
+  color: var(--kld-text) !important;
+  border-color: var(--kld-line) !important;
+}
+body:has(#score_table) .score_table th, body:has(#score_table) #score_table th {
+  background-color: var(--kld-head) !important;
+  color: var(--kld-gold-lt) !important;
+}
+body:has(#score_table) :is(#score_table, .score_table) td.score_left { color: var(--kld-gold-lt) !important; }
+body:has(#score_table) :is(#score_table, .score_table) td.score_round,
+body:has(#score_table) :is(#score_table, .score_table) td.score_none {
+  background-color: var(--kld-bg) !important;
+  color: var(--kld-muted) !important;
+}
+body:has(#score_table) :is(#score_table, .score_table) td.score_round.last3 { color: #ff8f9f !important; font-weight: 700; }
+body:has(#score_table) :is(#score_table, .score_table) td.ton { color: var(--kld-gold) !important; font-weight: 700; }
+
+/* pole, w ktore wpisujesz wynik */
+body:has(#score_table) :is(#score_table, .score_table) td.score_focus,
+body:has(#score_table) :is(#score_table, .score_table) td.input_area {
+  background-color: #ffe08a !important;
+  color: #14213d !important;
+}
+body:has(#score_table) :is(#score_table, .score_table) td.error_area {
+  background-color: #ff9aa8 !important;
+  color: #14213d !important;
+}
+body:has(#score_table) :is(#score_table, .score_table) td :is(span, div, input) {
+  background-color: transparent !important;
+  color: inherit !important;
+}
+
+/* dol ekranu: duze liczby, menu i klawiatura */
+body:has(#score_table) #footer { background: #111 !important; }
+body:has(#score_table) :is(#left_table, #menu_table, #key_table),
+body:has(#score_table) :is(#left_table, #menu_table, #key_table) td {
+  background-color: transparent !important;
+  border-color: var(--kld-line) !important;
+  color: var(--kld-text) !important;
+}
+body:has(#score_table) .score_left_big div { color: var(--kld-text) !important; }
+body:has(#score_table) .score_left_big.focus_frame div, body:has(#score_table) .focus_frame div {
+  background-color: var(--kld-gold) !important;
+  color: #14213d !important;
+}
+body:has(#score_table) #menu_table td#menu_finish_disable,
+body:has(#score_table) #menu_table #menu_finish_disable { color: var(--kld-muted) !important; opacity: .55; }
+body:has(#score_table) #key_table #key_enter {
+  background-color: var(--kld-gold) !important;
+  color: #14213d !important;
+}
+body:has(#score_table) #key_table td:active, body:has(#score_table) #key_table .key_active {
+  background-color: var(--kld-gold-lt) !important;
+  color: #14213d !important;
+}
+
+/* okienka i menu */
+body:has(#score_table) .modal_window {
+  background-color: var(--kld-panel) !important;
+  color: var(--kld-text) !important;
+  outline: 2px solid var(--kld-gold);
+}
+body:has(#score_table) .modal_window :is(ul, li, table, th, td) {
+  background-color: transparent !important;
+  color: inherit !important;
+  border-color: var(--kld-line) !important;
+}
+body:has(#score_table) .message_title { color: var(--kld-gold-lt) !important; }
+body:has(#score_table) .modal_window .msg_button { color: var(--kld-gold-lt) !important; border-color: var(--kld-gold) !important; }
+body:has(#score_table) .modal_window .menu_ul li:active, body:has(#score_table) .modal_window .msg_button:active {
+  background-color: var(--kld-gold) !important;
+  color: #14213d !important;
+}
+
+/* 9. EMOTKI ZAMIAST FLAG ---------------------------------------------------------
+   Zawodnik z krajem Albania (AL) dostaje 👶, z Panama (PA) dostaje 🎖️.
+   Inne flagi zostaja bez zmian. Rozmiar emotki: 18px ponizej.                 */
+img[src*="flags/AL." i] { content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 100 100'%3E%3Ctext x='50' y='54' font-size='78' text-anchor='middle' dominant-baseline='central' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'%3E%F0%9F%91%B6%3C/text%3E%3C/svg%3E") !important; }
+img[src*="flags/PA." i] { content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 100 100'%3E%3Ctext x='50' y='54' font-size='78' text-anchor='middle' dominant-baseline='central' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'%3E%F0%9F%8E%96%EF%B8%8F%3C/text%3E%3C/svg%3E") !important; }
+img[src*="flags/AL." i], img[src*="flags/PA." i] {
+  display: inline-block !important;
+  box-sizing: content-box !important;
+  width: 18px !important;
+  min-width: 18px !important;
+  max-width: none !important;
+  height: 18px !important;
+  min-height: 18px !important;
+  max-height: none !important;
+  margin: -3px 1px !important;
+  padding: 0 !important;
+  vertical-align: middle !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  background: none !important;
+  border: 0 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* 10. DRUK - jasna kartka zamiast czarnej ---------------------------------------- */
+@media print {
+  html, body, header, .rr_player > td, table:has(.rr_player) th,
+  .t_table_head_container, .t_item_container, .t_item,
+  .t_item :is(.t_no, .t_name, .t_result) {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .rr_player :is(.rr_no, .rr_name, .entry_name, .t_avg, .rr_rank),
+  .t_item.win :is(.t_no, .t_name, .t_result), .t_item .t_avg {
+    color: #000 !important;
+  }
+}
