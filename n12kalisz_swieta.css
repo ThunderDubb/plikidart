@@ -1,0 +1,319 @@
+@charset "UTF-8";
+/* ==========================================================================
+   KALISKA LIGA DARTA - motyw SWIATECZNY n01
+   Samodzielny plik: na swieta zastepuje n12kalisz.css, a po swietach
+   wystarczy wrocic do poprzedniego linku.
+   Etykieta MARKER jest w sekcji 5, ozdoby w sekcji 8.
+   ========================================================================== */
+
+/* 1. KOLORY - najczesciej wystarczy zmienic cos tylko tutaj ---------------- */
+body {
+  --kld-bg:       #07130d;  /* tlo strony */
+  --kld-panel:    #10261b;  /* tabele i karty meczow */
+  --kld-head:     #8a1022;  /* naglowki tabel */
+  --kld-line:     #2f4d3c;  /* linie tabel */
+  --kld-text:     #f6f8f4;  /* tekst */
+  --kld-muted:    #a9bfb0;  /* srednie, opisy */
+  --kld-gold:     #f4c653;  /* zwyciezca meczu, akcenty */
+  --kld-gold-lt:  #ffe08a;  /* naglowki kolumn */
+  --kld-gold-bg:  #473a12;  /* tlo wyniku zwyciezcy */
+  --kld-advance:  #93f09b;  /* awans z grupy: miejsca 1 i 2 */
+  --kld-marker:   #b3142b;  /* etykieta MARKER: miejsce 3 */
+  --kld-bracket:  #dfe9e3;  /* linie drabinki */
+
+  /* zmienne uzywane przez samo n01 */
+  --back-color: #07130d;
+  --surface-color: #10261b;
+  --subtle-color: #183626;
+  --hover-color: #214a34;
+  --active-color: #2b5d42;
+  --border-color: #2f4d3c;
+  --text-color: #f6f8f4;
+  --subtext-color: #a9bfb0;
+  --muted-color: #a9bfb0;
+  --accent-color: #f4c653;
+  --accent-light-color: #ffe08a;
+  --bracket-line-color: #dfe9e3 !important;
+  --surface-text: #f6f8f4;
+  --line-color: #2f4d3c;
+  --none-color: #0c0c0c;
+  --match-color: #473a12;
+  --match-hover-color: #5e4d18;
+  --match-text-color: #ffe08a;
+  --wait-color: #1c3a2a;
+  --in-game-color: #a01228;
+}
+
+/* 2. STRONA, NAGLOWEK, FORMULARZE ------------------------------------------ */
+html {
+  background-color: #07130d !important;
+  color-scheme: dark;
+}
+body {
+  background: transparent !important;  /* tlo i snieg: sekcja 8 */
+  color: var(--kld-text) !important;
+}
+header, #header {
+  background: linear-gradient(180deg, #a81028, #7c0c1e) !important;
+  color: var(--kld-text) !important;
+  border-bottom: 1px solid var(--kld-gold) !important;
+}
+header table, header tr, header td {
+  background: transparent !important;
+  color: var(--kld-text) !important;
+}
+hr { border-color: var(--kld-line); }
+a { color: var(--kld-gold-lt); }
+a:hover { color: #fff; }
+
+button, input[type="button"], input[type="submit"] {
+  background-color: var(--kld-head);
+  color: var(--kld-text);
+  border: 1px solid #5a5a5a;
+}
+button:hover, input[type="button"]:hover, input[type="submit"]:hover {
+  color: var(--kld-gold-lt);
+  border-color: var(--kld-gold);
+}
+input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]),
+select, textarea {
+  background-color: var(--kld-panel) !important;
+  color: var(--kld-text) !important;
+  border-color: #5a5a5a !important;
+}
+input[type="checkbox"], input[type="radio"] { accent-color: var(--kld-gold); }
+:focus-visible { outline: 2px solid var(--kld-gold); outline-offset: 1px; }
+
+/* 3. TABELE GRUP ------------------------------------------------------------ */
+table:has(.rr_player) th {
+  background-color: var(--kld-head) !important;
+  color: var(--kld-gold-lt) !important;
+  border-color: var(--kld-line) !important;
+}
+.rr_player > td {
+  background-color: var(--kld-panel) !important;
+  color: var(--kld-text) !important;
+  border-color: var(--kld-line) !important;
+}
+.rr_player .t_avg,
+.rr_player .rr_result span { color: var(--kld-muted) !important; }
+.rr_player > td.rr_result:hover { background-color: #214a34 !important; }
+
+/* pole "sam ze soba" */
+.rr_player > td.rr_none {
+  background: repeating-linear-gradient(135deg, #7c1626 0 7px, #35503f 7px 14px) !important;
+}
+
+/* mecz gotowy do rozegrania */
+.rr_player > td.rr_available {
+  background-color: var(--kld-gold-bg) !important;
+  box-shadow: inset 0 0 0 1px var(--kld-gold) !important;
+}
+.rr_player > td.rr_result .rr_idx { color: var(--kld-gold-lt) !important; }
+
+/* mecz w trakcie */
+.rr_player > td.in_the_game {
+  background-color: #a01228 !important;
+  color: #fff !important;
+  font-weight: 700;
+}
+.rr_player > td.in_the_game span { color: #fff !important; }
+
+/* 4. AWANS Z GRUPY - miejsca 1 i 2 na zielono -------------------------------- */
+.rr_player:is([data-rank="1"], [data-rank="2"])
+  :is(.rr_no, .rr_name, .rr_name .entry_name, .rr_name .t_avg, .rr_rank) {
+  color: var(--kld-advance) !important;
+}
+
+/* 5. MARKER - miejsce 3 w grupie --------------------------------------------- */
+.rr_player[data-rank="3"] > td:nth-child(2)::after {
+  content: "MARKER w fazie pucharowej";
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 7px;
+  padding: 3px 5px;
+  border-radius: 3px;
+  background-color: var(--kld-marker);
+  color: #fff;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 9px;
+  line-height: 1.25;
+}
+
+/* 6. DRABINKA ----------------------------------------------------------------- */
+.t_table_head_container { background-color: var(--kld-bg) !important; }
+
+.t_item_container {
+  background-color: var(--kld-panel) !important;
+  box-shadow: 0 0 0 1px var(--kld-line) !important;
+}
+.t_item,
+.t_item :is(.t_no, .t_name, .t_result) {
+  background-color: var(--kld-panel) !important;
+  color: var(--kld-text) !important;
+  border-color: var(--kld-line) !important;
+}
+.t_item .entry_name { color: inherit !important; }
+.t_item .t_avg { color: var(--kld-muted) !important; }
+
+/* zwyciezca */
+.t_item.win :is(.t_no, .t_name, .t_result) { color: var(--kld-gold) !important; }
+.t_item.win .t_result {
+  background-color: var(--kld-gold-bg) !important;
+  font-weight: 700;
+}
+
+/* mecz gotowy do gry, oczekujacy i w trakcie */
+.t_item.match_button:not(.fix_game, .win, .lose) :is(.t_no, .t_name, .t_result) {
+  background-color: var(--kld-gold-bg) !important;
+}
+.t_item.wait_button:not(.fix_game, .win, .lose) :is(.t_no, .t_name, .t_result) {
+  background-color: #1c3a2a !important;
+}
+.t_item.in_the_game:not(.win, .lose) :is(.t_no, .t_name, .t_result) {
+  background-color: #a01228 !important;
+  color: #fff !important;
+}
+.t_item.t_placeholder .t_name { color: var(--kld-muted) !important; }
+
+/* linie: tylko kolor, grubosc i polozenie zostaja z n01 */
+:is(.t_l3, .t_l4, .t_r1) { border-color: var(--kld-bracket) !important; }
+
+/* marker / przegrany pod meczem */
+.t_memo { color: var(--kld-muted) !important; }
+
+/* 7. STATYSTYKI, LISTA I TABELA LIGOWA ---------------------------------------- */
+:is(#rank_list, #entry_list, .lg_table) th {
+  background-color: var(--kld-head) !important;
+  color: var(--kld-gold-lt) !important;
+  border-color: var(--kld-line) !important;
+}
+:is(#rank_list, #entry_list, .lg_table) tbody td {
+  background-color: var(--kld-panel) !important;
+  color: var(--kld-text) !important;
+  border-color: var(--kld-line) !important;
+}
+:is(#rank_list, #entry_list, .lg_table) tbody tr:nth-child(even) td {
+  background-color: #153022 !important;
+}
+
+/* 8. OZDOBY SWIATECZNE --------------------------------------------------------
+   Kazda ozdobe mozna usunac osobno. Zadna nie blokuje klikania.            */
+
+/* 8a. Zimowa noc: tlo strony */
+html {
+  min-height: 100%;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(190, 20, 45, .28), transparent 36%),
+    radial-gradient(circle at 88% 16%, rgba(28, 130, 72, .30), transparent 36%),
+    linear-gradient(160deg, #0a1c13, #0d2519 50%, #06100b) fixed #07130d !important;
+}
+
+/* 8b. Snieg: pada ZA tabelami, wiec nie zaslania wynikow */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 30px 40px, #fff 0 2px, transparent 3px),
+    radial-gradient(circle at 110px 130px, rgba(255, 255, 255, .85) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 60px 90px, rgba(255, 255, 255, .6) 0 1px, transparent 2px),
+    radial-gradient(circle at 190px 210px, rgba(255, 255, 255, .75) 0 3px, transparent 4.5px);
+  background-size: 170px 170px, 230px 230px, 120px 120px, 310px 310px;
+  animation: kld-snieg 24s linear infinite;
+}
+@keyframes kld-snieg {
+  to { background-position: 170px 680px, -230px 690px, 0 360px, 310px 1240px; }
+}
+
+/* 8c. Lampki pod gornym paskiem */
+#header::after,
+body:not(:has(#header)) header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 14px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 14px 8px, #ff4a5e 0 3.5px, rgba(255, 74, 94, .4) 4.5px, transparent 7px),
+    radial-gradient(circle at 42px 8px, #ffd84f 0 3.5px, rgba(255, 216, 79, .4) 4.5px, transparent 7px),
+    radial-gradient(circle at 70px 8px, #4be07f 0 3.5px, rgba(75, 224, 127, .4) 4.5px, transparent 7px),
+    radial-gradient(circle at 98px 8px, #62bdff 0 3.5px, rgba(98, 189, 255, .4) 4.5px, transparent 7px);
+  background-size: 112px 14px;
+  animation: kld-lampki 1.4s ease-in-out infinite alternate;
+}
+@keyframes kld-lampki {
+  from { filter: brightness(.65); }
+  to   { filter: brightness(1.3); }
+}
+
+/* 8d. Mikolaj z reniferami: przelot trwa ok. 13 s, potem przerwa */
+body::after {
+  content: "\1F98C\1F98C\1F98C\1F6F7\1F385";
+  position: fixed;
+  top: 76px;
+  left: 0;
+  z-index: 9998;
+  pointer-events: none;
+  font-size: 36px;
+  line-height: 1;
+  white-space: nowrap;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .6));
+  transform: translateX(105vw);
+  animation: kld-mikolaj 26s linear infinite;
+}
+@keyframes kld-mikolaj {
+  0%        { transform: translate(105vw, 14px) rotate(-2deg); }
+  17%       { transform: translate(60vw, 0) rotate(2deg); }
+  34%       { transform: translate(15vw, 16px) rotate(-2deg); }
+  50%, 100% { transform: translate(-260px, 0) rotate(2deg); }
+}
+
+/* 8e. Choinka i prezent w rogu, tylko na szerokim ekranie */
+@media (min-width: 1100px) {
+  html::after {
+    content: "\1F384\1F381";
+    position: fixed;
+    right: 18px;
+    bottom: 14px;
+    z-index: 9997;
+    pointer-events: none;
+    font-size: 44px;
+    line-height: 1;
+  }
+}
+
+/* 8f. Ikonki przy tytulach */
+#rr_title::before { content: "\1F384\00a0"; }
+#t_title::before  { content: "\1F381\00a0"; }
+.rr_g_title::before { content: "\2744\00a0"; color: #bfe6ff; }
+
+@media (max-width: 700px) {
+  body::after { font-size: 26px; }
+}
+
+/* 8g. Kto ma w systemie wylaczone animacje, zobaczy ozdoby bez ruchu */
+@media (prefers-reduced-motion: reduce) {
+  body::before, #header::after, header::after { animation: none !important; }
+  body::after { display: none !important; }
+}
+
+/* 9. DRUK - jasna kartka zamiast czarnej ---------------------------------------- */
+@media print {
+  body::before, body::after, html::after, #header::after, header::after { display: none !important; }
+  html, body, header, .rr_player > td, table:has(.rr_player) th,
+  .t_table_head_container, .t_item_container, .t_item,
+  .t_item :is(.t_no, .t_name, .t_result) {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .rr_player :is(.rr_no, .rr_name, .entry_name, .t_avg, .rr_rank),
+  .t_item.win :is(.t_no, .t_name, .t_result), .t_item .t_avg {
+    color: #000 !important;
+  }
+}
