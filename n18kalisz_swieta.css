@@ -1,0 +1,475 @@
+﻿@charset "UTF-8";
+/* ==========================================================================
+   KALISKA LIGA DARTA - motyw SWIATECZNY n01: "Granatowa noc"
+   Samodzielny plik: na swieta zastepuje n17kalisz.css, a po swietach
+   wystarczy wrocic do poprzedniego linku.
+   Etykieta MARKER jest w sekcji 5, ozdoby w sekcji 8.
+   ========================================================================== */
+
+/* 1. KOLORY - najczesciej wystarczy zmienic cos tylko tutaj ---------------- */
+body {
+  --kld-bg:       #070d1c;  /* tlo strony */
+  --kld-panel:    #111c33;  /* tabele i karty meczow */
+  --kld-head:     #1a2a4a;  /* naglowki tabel */
+  --kld-line:     #31456a;  /* linie tabel */
+  --kld-text:     #f4f8ff;  /* tekst */
+  --kld-muted:    #a7b8d3;  /* srednie, opisy */
+  --kld-gold:     #f2c358;  /* zwyciezca meczu, akcenty */
+  --kld-gold-lt:  #ffe09a;  /* naglowki kolumn */
+  --kld-gold-bg:  #40371f;  /* tlo wyniku zwyciezcy */
+  --kld-advance:  #8ff0b4;  /* awans z grupy: miejsca 1 i 2 */
+  --kld-marker:   #a8203f;  /* etykieta MARKER: miejsce 3 */
+  --kld-bracket:  #c9daf2;  /* linie drabinki */
+
+  /* zmienne uzywane przez samo n01 */
+  --back-color: #070d1c;
+  --surface-color: #111c33;
+  --subtle-color: #1a2a4a;
+  --hover-color: #243759;
+  --active-color: #2f466e;
+  --border-color: #31456a;
+  --text-color: #f4f8ff;
+  --subtext-color: #a7b8d3;
+  --muted-color: #a7b8d3;
+  --accent-color: #f2c358;
+  --accent-light-color: #ffe09a;
+  --bracket-line-color: #c9daf2 !important;
+  --surface-text: #f4f8ff;
+  --line-color: #31456a;
+  --none-color: #0c0c0c;
+  --match-color: #40371f;
+  --match-hover-color: #574a28;
+  --match-text-color: #ffe09a;
+  --wait-color: #1d2c4a;
+  --in-game-color: #8f1d3a;
+}
+
+/* 2. STRONA, NAGLOWEK, FORMULARZE ------------------------------------------ */
+html {
+  background-color: #070d1c !important;
+  color-scheme: dark;
+}
+body {
+  background: transparent !important;  /* tlo: sekcja 8 */
+  color: var(--kld-text) !important;
+}
+header, #header {
+  background: linear-gradient(180deg, #0b1430, #16254a) !important;
+  color: var(--kld-text) !important;
+  border-bottom: 1px solid var(--kld-gold) !important;
+}
+header table, header tr, header td {
+  background: transparent !important;
+  color: var(--kld-text) !important;
+}
+hr { border-color: var(--kld-line); }
+a { color: var(--kld-gold-lt); }
+a:hover { color: #fff; }
+
+button, input[type="button"], input[type="submit"] {
+  background-color: var(--kld-head);
+  color: var(--kld-text);
+  border: 1px solid #5a5a5a;
+}
+button:hover, input[type="button"]:hover, input[type="submit"]:hover {
+  color: var(--kld-gold-lt);
+  border-color: var(--kld-gold);
+}
+input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]),
+select, textarea {
+  background-color: var(--kld-panel) !important;
+  color: var(--kld-text) !important;
+  border-color: #5a5a5a !important;
+}
+input[type="checkbox"], input[type="radio"] { accent-color: var(--kld-gold); }
+:focus-visible { outline: 2px solid var(--kld-gold); outline-offset: 1px; }
+
+/* 3. TABELE GRUP ------------------------------------------------------------ */
+table:has(.rr_player) th {
+  background-color: var(--kld-head) !important;
+  color: var(--kld-gold-lt) !important;
+  border-color: var(--kld-line) !important;
+}
+.rr_player > td {
+  background-color: var(--kld-panel) !important;
+  color: var(--kld-text) !important;
+  border-color: var(--kld-line) !important;
+}
+.rr_player .t_avg,
+.rr_player .rr_result span { color: var(--kld-muted) !important; }
+.rr_player > td.rr_result:hover { background-color: #243759 !important; }
+
+/* pole "sam ze soba" */
+.rr_player > td.rr_none {
+  background: #0b1428 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23e6f1ff' stroke-linecap='round'%3E%3Cg transform='translate(12 12) scale(0.8)' opacity='0.55' stroke-width='1.5'%3E%3Cg transform='rotate(0)'%3E%3Cpath d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3C/g%3E%3Cg transform='rotate(60)'%3E%3Cpath d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3C/g%3E%3Cg transform='rotate(120)'%3E%3Cpath d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3C/g%3E%3Cg transform='rotate(180)'%3E%3Cpath d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3C/g%3E%3Cg transform='rotate(240)'%3E%3Cpath d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3C/g%3E%3Cg transform='rotate(300)'%3E%3Cpath d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center / 24px 24px no-repeat !important;
+}
+
+/* mecz gotowy do rozegrania */
+.rr_player > td.rr_available {
+  background-color: var(--kld-gold-bg) !important;
+  box-shadow: inset 0 0 0 1px var(--kld-gold) !important;
+}
+.rr_player > td.rr_result .rr_idx { color: var(--kld-gold-lt) !important; }
+
+/* mecz w trakcie */
+.rr_player > td.in_the_game {
+  background-color: #8f1d3a !important;
+  color: #fff !important;
+  font-weight: 700;
+}
+.rr_player > td.in_the_game span { color: #fff !important; }
+
+/* 4. AWANS Z GRUPY - miejsca 1 i 2 na zielono -------------------------------- */
+.rr_player:is([data-rank="1"], [data-rank="2"])
+  :is(.rr_no, .rr_name, .rr_name .entry_name, .rr_name .t_avg, .rr_rank) {
+  color: var(--kld-advance) !important;
+}
+
+/* 5. MARKER - miejsce 3 w grupie --------------------------------------------- */
+.rr_player[data-rank="3"] > td:nth-child(2)::after {
+  content: "MARKER w fazie pucharowej";
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 7px;
+  padding: 3px 5px;
+  border-radius: 3px;
+  background-color: var(--kld-marker);
+  color: #fff;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 9px;
+  line-height: 1.25;
+}
+
+/* 6. DRABINKA ----------------------------------------------------------------- */
+.t_table_head_container { background-color: var(--kld-bg) !important; }
+
+.t_item_container {
+  background-color: var(--kld-panel) !important;
+  box-shadow: 0 0 0 1px var(--kld-line) !important;
+}
+.t_item,
+.t_item :is(.t_no, .t_name, .t_result) {
+  background-color: var(--kld-panel) !important;
+  color: var(--kld-text) !important;
+  border-color: var(--kld-line) !important;
+}
+.t_item .entry_name { color: inherit !important; }
+.t_item .t_avg { color: var(--kld-muted) !important; }
+
+/* zwyciezca */
+.t_item.win :is(.t_no, .t_name, .t_result) { color: var(--kld-gold) !important; }
+.t_item.win .t_result {
+  background-color: var(--kld-gold-bg) !important;
+  font-weight: 700;
+}
+
+/* mecz gotowy do gry, oczekujacy i w trakcie */
+.t_item.match_button:not(.fix_game, .win, .lose) :is(.t_no, .t_name, .t_result) {
+  background-color: var(--kld-gold-bg) !important;
+}
+.t_item.wait_button:not(.fix_game, .win, .lose) :is(.t_no, .t_name, .t_result) {
+  background-color: #1d2c4a !important;
+}
+.t_item.in_the_game:not(.win, .lose) :is(.t_no, .t_name, .t_result) {
+  background-color: #8f1d3a !important;
+  color: #fff !important;
+}
+.t_item.t_placeholder .t_name { color: var(--kld-muted) !important; }
+
+/* linie: tylko kolor, grubosc i polozenie zostaja z n01 */
+:is(.t_l3, .t_l4, .t_r1) { border-color: var(--kld-bracket) !important; }
+
+/* marker / przegrany pod meczem */
+.t_memo { color: var(--kld-muted) !important; }
+
+/* 7. STATYSTYKI, LISTA I TABELA LIGOWA ---------------------------------------- */
+:is(#rank_list, #entry_list, .lg_table) th {
+  background-color: var(--kld-head) !important;
+  color: var(--kld-gold-lt) !important;
+  border-color: var(--kld-line) !important;
+}
+:is(#rank_list, #entry_list, .lg_table) tbody td {
+  background-color: var(--kld-panel) !important;
+  color: var(--kld-text) !important;
+  border-color: var(--kld-line) !important;
+}
+:is(#rank_list, #entry_list, .lg_table) tbody tr:nth-child(even) td {
+  background-color: #16233e !important;
+}
+
+/* statystyki: numer i nazwisko (przyklejone kolumny) jak reszta wiersza.
+   ":not(#x):not(#y)" tylko wzmacnia regule, bo n01 ma tu wlasna, mocna */
+:is(#entry_list, #rank_list):not(#x):not(#y) tbody tr > td {
+  background: var(--kld-panel) !important;
+  color: var(--kld-text) !important;
+  border-color: var(--kld-line) !important;
+}
+:is(#entry_list, #rank_list):not(#x):not(#y) tbody tr:nth-child(even) > td { background: #16233e !important; }
+:is(#entry_list, #rank_list):not(#x):not(#y) tbody tr:hover > td { background: var(--hover-color) !important; }
+:is(#entry_list, #rank_list):not(#x):not(#y) tbody td :is(a, span):not(.t_avg) { color: inherit !important; }
+:is(#entry_list, #rank_list):not(#x):not(#y) :is(th, td)::before,
+:is(#entry_list, #rank_list):not(#x):not(#y) :is(th, td)::after { border-color: var(--kld-line) !important; }
+
+/* strzalki sortowania; zlota = aktywne sortowanie */
+:is(#entry_list, #rank_list):not(#x):not(#y) thead th[aria-sort]:not(:first-child, .sorter-false) {
+  background: var(--kld-head) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='14'%3E%3Cpath fill='%237d92b8' d='M4.5 1L8 6H1z'/%3E%3Cpath fill='%237d92b8' d='M4.5 13L8 8H1z'/%3E%3C/svg%3E") no-repeat right 4px center / 9px 14px !important;
+}
+:is(#entry_list, #rank_list):not(#x):not(#y) thead th[aria-sort="ascending"]:not(:first-child, .sorter-false) {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='14'%3E%3Cpath fill='%23ffe09a' d='M4.5 1L8 6H1z'/%3E%3Cpath fill='%237d92b8' d='M4.5 13L8 8H1z'/%3E%3C/svg%3E") !important;
+}
+:is(#entry_list, #rank_list):not(#x):not(#y) thead th[aria-sort="descending"]:not(:first-child, .sorter-false) {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='14'%3E%3Cpath fill='%237d92b8' d='M4.5 1L8 6H1z'/%3E%3Cpath fill='%23ffe09a' d='M4.5 13L8 8H1z'/%3E%3C/svg%3E") !important;
+}
+
+/* 8. OZDOBY SWIATECZNE --------------------------------------------------------
+   Kazda ozdobe mozna usunac osobno. Zadna nie blokuje klikania.            */
+
+/* 8a. Nocne niebo z ksiezycem */
+html {
+  min-height: 100%;
+  background:
+    radial-gradient(circle at 91% 150px, rgba(255, 243, 207, .4) 0 30px, rgba(255, 236, 180, .16) 32px, transparent 150px),
+    linear-gradient(180deg, #060b1a, #0d1b3a 60%, #1b3159) fixed #070d1c !important;
+}
+
+/* 8b. Las i zaspy na dole ekranu, za tabelami */
+html::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 180px;
+  z-index: -1;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='180' viewBox='0 0 800 180'%3E%3Cpath fill='%230e1b36' d='M40 76L57 118H23ZM40 96L68 143H12ZM40 116L79 168H1Z'/%3E%3Cpath fill='%230e1b36' d='M105 104L117 133H93ZM105 118L124 151H86ZM105 132L132 168H78Z'/%3E%3Cpath fill='%230e1b36' d='M170 56L191 108H149ZM170 81L204 138H136ZM170 105L217 168H123Z'/%3E%3Cpath fill='%230e1b36' d='M300 98L313 130H287ZM300 113L321 149H279ZM300 129L329 168H271Z'/%3E%3Cpath fill='%230e1b36' d='M365 70L384 115H346ZM365 92L395 142H335ZM365 113L406 168H324Z'/%3E%3Cpath fill='%230e1b36' d='M520 108L531 136H509ZM520 121L538 152H502ZM520 134L545 168H495Z'/%3E%3Cpath fill='%230e1b36' d='M585 64L605 112H565ZM585 87L617 140H553ZM585 110L629 168H541Z'/%3E%3Cpath fill='%230e1b36' d='M655 92L669 127H641ZM655 109L678 147H632ZM655 125L687 168H623Z'/%3E%3Cpath fill='%230e1b36' d='M760 72L778 116H742ZM760 93L789 142H731ZM760 114L800 168H720Z'/%3E%3Cpath fill='%23c9dcf5' opacity='.2' d='M0 150Q100 128 200 148T400 150T600 144T800 150V180H0Z'/%3E%3Cpath fill='%23e4efff' opacity='.26' d='M0 166Q130 150 270 166T540 164T800 166V180H0Z'/%3E%3C/svg%3E") left bottom / 800px 180px repeat-x;
+}
+
+/* 8c. Platki sniegu, za tabelami */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='340' viewBox='0 0 340 340' fill='none' stroke='%23e6f1ff' stroke-linecap='round'%3E%3Cg transform='translate(60 70) scale(1.1)' opacity='0.8' stroke-width='1.5'%3E%3Cg transform='rotate(0)'%3E%3Cpath d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3C/g%3E%3Cg transform='rotate(60)'%3E%3Cpath d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3C/g%3E%3Cg transform='rotate(120)'%3E%3Cpath d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3C/g%3E%3Cg transform='rotate(180)'%3E%3Cpath d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3C/g%3E%3Cg transform='rotate(240)'%3E%3Cpath d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3C/g%3E%3Cg transform='rotate(300)'%3E%3Cpath d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(235 215) scale(0.8)' opacity='0.65' stroke-width='1.5'%3E%3Cg transform='rotate(0)'%3E%3Cpath d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3C/g%3E%3Cg transform='rotate(60)'%3E%3Cpath d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3C/g%3E%3Cg transform='rotate(120)'%3E%3Cpath d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3C/g%3E%3Cg transform='rotate(180)'%3E%3Cpath d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3C/g%3E%3Cg transform='rotate(240)'%3E%3Cpath d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3C/g%3E%3Cg transform='rotate(300)'%3E%3Cpath d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(130 300) scale(0.6)' opacity='0.6' stroke-width='1.5'%3E%3Cg transform='rotate(0)'%3E%3Cpath d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3C/g%3E%3Cg transform='rotate(60)'%3E%3Cpath d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3C/g%3E%3Cg transform='rotate(120)'%3E%3Cpath d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3C/g%3E%3Cg transform='rotate(180)'%3E%3Cpath d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3C/g%3E%3Cg transform='rotate(240)'%3E%3Cpath d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3C/g%3E%3Cg transform='rotate(300)'%3E%3Cpath d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='210' height='210' viewBox='0 0 210 210' fill='none' stroke='%23e6f1ff' stroke-linecap='round'%3E%3Cg fill='%23fff' stroke='none' opacity='.6'%3E%3Ccircle cx='30' cy='40' r='1.5'/%3E%3Ccircle cx='120' cy='95' r='2'/%3E%3Ccircle cx='180' cy='170' r='1.3'/%3E%3Ccircle cx='70' cy='160' r='1.7'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 340px 340px, 210px 210px;
+  animation: kld-snieg 40s linear infinite;
+}
+@keyframes kld-snieg {
+  to { background-position: 340px 1360px, -210px 840px; }
+}
+
+/* 8d. Zlota girlanda pod gornym paskiem: zarowki migaja na zmiane */
+#header::after,
+body:not(:has(#header)) header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -16px;
+  height: 20px;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='20' viewBox='0 0 120 20'%3E%3Ccircle cx='12' cy='6' r='6' fill='%23ffc94d' opacity='.28'/%3E%3Ccircle cx='12' cy='6' r='2.8' fill='%23ffe7a8'/%3E%3Ccircle cx='60' cy='12' r='6' fill='%23ffc94d' opacity='.28'/%3E%3Ccircle cx='60' cy='12' r='2.8' fill='%23ffe7a8'/%3E%3Ccircle cx='108' cy='6' r='6' fill='%23ffc94d' opacity='.28'/%3E%3Ccircle cx='108' cy='6' r='2.8' fill='%23ffe7a8'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='20' viewBox='0 0 120 20'%3E%3Ccircle cx='36' cy='10.5' r='6' fill='%23ffc94d' opacity='.28'/%3E%3Ccircle cx='36' cy='10.5' r='2.8' fill='%23ffffff'/%3E%3Ccircle cx='84' cy='10.5' r='6' fill='%23ffc94d' opacity='.28'/%3E%3Ccircle cx='84' cy='10.5' r='2.8' fill='%23ffffff'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='20' viewBox='0 0 120 20'%3E%3Cpath d='M0 2Q60 18 120 2' fill='none' stroke='%236b5a2e' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-size: 120px 20px;
+  animation: kld-girlanda 2.4s steps(1) infinite;
+}
+@keyframes kld-girlanda {
+  0%, 100% { background-size: 120px 20px, 120px 20px, 120px 20px; }
+  33%      { background-size: 120px 20px, 0 0, 120px 20px; }
+  66%      { background-size: 0 0, 120px 20px, 120px 20px; }
+}
+
+/* 8e. Mikolaj wznosi sie znad lasu w strone tarczy: przelot ok. 11 s, potem przerwa */
+body::after {
+  content: "\1F3AF\00a0\00a0\1F98C\1F98C\1F6F7\1F385\2728";
+  position: fixed;
+  left: 0;
+  bottom: 40px;
+  z-index: 9998;
+  pointer-events: none;
+  font-size: 34px;
+  line-height: 1;
+  white-space: nowrap;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .6));
+  transform: translateX(-340px) scaleX(-1);
+  animation: kld-mikolaj 30s linear infinite;
+}
+@keyframes kld-mikolaj {
+  0%        { transform: translate(-340px, 0) rotate(-4deg) scaleX(-1); }
+  12%       { transform: translate(25vw, -9vh) rotate(-8deg) scaleX(-1); }
+  25%       { transform: translate(62vw, -26vh) rotate(-12deg) scaleX(-1); }
+  38%, 100% { transform: translate(105vw, -52vh) rotate(-16deg) scaleX(-1); }
+}
+
+/* 8f. Czapy sniegu na tabelach i kartach meczow */
+table:has(.rr_player) { box-shadow: 0 -3px 0 #e4efff, 0 8px 24px rgba(0, 0, 0, .4) !important; }
+.t_item_container { box-shadow: 0 0 0 1px var(--kld-line), 0 -3px 0 #e4efff !important; }
+
+/* 8g. Ikonki przy tytulach */
+#rr_title::before { content: "\1F3AF\00a0"; }
+#t_title::before  { content: "\1F3C6\00a0"; }
+.rr_g_title::before { content: "\2605\00a0"; color: var(--kld-gold); }
+
+@media (max-width: 700px) {
+  body::after { font-size: 25px; }
+  html::after { height: 110px; background-size: 489px 110px; }
+}
+
+/* 8h. Kto ma w systemie wylaczone animacje, zobaczy ozdoby bez ruchu */
+@media (prefers-reduced-motion: reduce) {
+  body::before, #header::after, header::after { animation: none !important; }
+  body::after { display: none !important; }
+}
+
+/* 9. EKRAN LICZENIA MECZU ----------------------------------------------------- */
+body:has(#score_table) {
+  --color: #111 !important;
+  background: var(--kld-bg) !important;
+  color: #14213d !important;  /* na wypadek okienek z bialym tlem z n01 */
+}
+body:has(#score_table) #header, body:has(#score_table) #header td, body:has(#score_table) #header div, body:has(#score_table) #title, body:has(#score_table) #legs,
+body:has(#score_table) .player_name, body:has(#score_table) .name_text { color: var(--kld-text) !important; }
+body:has(#score_table) #header #legs { color: var(--kld-gold) !important; font-weight: 700; }
+
+/* tabela wynikow */
+body:has(#score_table) .score_table, body:has(#score_table) #score_table { background-color: var(--kld-panel) !important; }
+body:has(#score_table) .score_table :is(th, td), body:has(#score_table) #score_table :is(th, td) {
+  background-color: var(--kld-panel) !important;
+  color: var(--kld-text) !important;
+  border-color: var(--kld-line) !important;
+}
+body:has(#score_table) .score_table th, body:has(#score_table) #score_table th {
+  background-color: var(--kld-head) !important;
+  color: var(--kld-gold-lt) !important;
+}
+body:has(#score_table) :is(#score_table, .score_table) td.score_left { color: var(--kld-gold-lt) !important; }
+body:has(#score_table) :is(#score_table, .score_table) td.score_round,
+body:has(#score_table) :is(#score_table, .score_table) td.score_none {
+  background-color: var(--kld-bg) !important;
+  color: var(--kld-muted) !important;
+}
+body:has(#score_table) :is(#score_table, .score_table) td.score_round.last3 { color: #ff8f9f !important; font-weight: 700; }
+body:has(#score_table) :is(#score_table, .score_table) td.ton { color: var(--kld-gold) !important; font-weight: 700; }
+
+/* pole, w ktore wpisujesz wynik */
+body:has(#score_table) :is(#score_table, .score_table) td.score_focus,
+body:has(#score_table) :is(#score_table, .score_table) td.input_area {
+  background-color: #ffe08a !important;
+  color: #14213d !important;
+}
+body:has(#score_table) :is(#score_table, .score_table) td.error_area {
+  background-color: #ff9aa8 !important;
+  color: #14213d !important;
+}
+body:has(#score_table) :is(#score_table, .score_table) td :is(span, div, input) {
+  background-color: transparent !important;
+  color: inherit !important;
+}
+
+/* dol ekranu: duze liczby, menu i klawiatura */
+body:has(#score_table) #footer { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='230' fill='none' stroke='%23cfe2ff' stroke-width='1.4' stroke-linecap='round' opacity='.16'%3E%3Cg transform='translate(45 50) scale(1.5)'%3E%3Cpath transform='rotate(0)' d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3Cpath transform='rotate(60)' d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3Cpath transform='rotate(120)' d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3Cpath transform='rotate(180)' d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3Cpath transform='rotate(240)' d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3Cpath transform='rotate(300)' d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3C/g%3E%3Cg transform='translate(170 130) scale(1)'%3E%3Cpath transform='rotate(0)' d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3Cpath transform='rotate(60)' d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3Cpath transform='rotate(120)' d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3Cpath transform='rotate(180)' d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3Cpath transform='rotate(240)' d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3Cpath transform='rotate(300)' d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3C/g%3E%3Cg transform='translate(80 190) scale(0.8)'%3E%3Cpath transform='rotate(0)' d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3Cpath transform='rotate(60)' d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3Cpath transform='rotate(120)' d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3Cpath transform='rotate(180)' d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3Cpath transform='rotate(240)' d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3Cpath transform='rotate(300)' d='M0 0V-10M0 -6l-3 -3M0 -6l3 -3'/%3E%3C/g%3E%3C/svg%3E") , linear-gradient(180deg, #1b3159, #0b1430) !important; }
+body:has(#score_table) :is(#left_table, #menu_table, #key_table),
+body:has(#score_table) :is(#left_table, #menu_table, #key_table) td {
+  background-color: transparent !important;
+  border-color: var(--kld-line) !important;
+  color: var(--kld-text) !important;
+}
+body:has(#score_table) .score_left_big div { color: var(--kld-text) !important; }
+body:has(#score_table) .score_left_big.focus_frame div, body:has(#score_table) .focus_frame div {
+  background-color: var(--kld-gold) !important;
+  color: #14213d !important;
+}
+body:has(#score_table) #menu_table td#menu_finish_disable,
+body:has(#score_table) #menu_table #menu_finish_disable { color: var(--kld-muted) !important; opacity: .55; }
+body:has(#score_table) #key_table #key_enter {
+  background-color: var(--kld-gold) !important;
+  color: #14213d !important;
+}
+body:has(#score_table) #key_table td:active, body:has(#score_table) #key_table .key_active {
+  background-color: var(--kld-gold-lt) !important;
+  color: #14213d !important;
+}
+
+/* okienka i menu */
+body:has(#score_table) .modal_window {
+  background-color: var(--kld-panel) !important;
+  color: var(--kld-text) !important;
+  outline: 2px solid var(--kld-gold);
+}
+body:has(#score_table) .modal_window :is(ul, li, table, th, td) {
+  background-color: transparent !important;
+  color: inherit !important;
+  border-color: var(--kld-line) !important;
+}
+body:has(#score_table) .message_title { color: var(--kld-gold-lt) !important; }
+body:has(#score_table) .modal_window .msg_button { color: var(--kld-gold-lt) !important; border-color: var(--kld-gold) !important; }
+body:has(#score_table) .modal_window .menu_ul li:active, body:has(#score_table) .modal_window .msg_button:active {
+  background-color: var(--kld-gold) !important;
+  color: #14213d !important;
+}
+
+/* swiateczne dodatki przy liczeniu: bez Mikolaja i bez migania */
+body:has(#score_table)::before, body:has(#score_table)::after, html:has(#score_table)::after { display: none !important; }
+body:has(#score_table) #header::after {
+  bottom: -1px;
+  height: 10px;
+  background-size: 60px 10px;
+  animation: none;
+}
+body:has(#score_table) #footer { box-shadow: 0 -4px 0 #e4efff !important; }
+body:has(#score_table) .focus_frame div:not(:has(div)) { box-shadow: 0 -4px 0 #e4efff !important; border-radius: 6px !important; }
+
+/* 10. EMOTKI ZAMIAST FLAG ---------------------------------------------------------
+   Zawodnik z krajem Albania (AL) dostaje 👶, z Panama (PA) dostaje 🎖️.
+   Inne flagi zostaja bez zmian. Rozmiar emotki: 18px ponizej.                 */
+img[src*="flags/AL." i] { content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 100 100'%3E%3Ctext x='50' y='54' font-size='78' text-anchor='middle' dominant-baseline='central' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'%3E%F0%9F%91%B6%3C/text%3E%3C/svg%3E") !important; }
+img[src*="flags/PA." i] { content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 100 100'%3E%3Ctext x='50' y='54' font-size='78' text-anchor='middle' dominant-baseline='central' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'%3E%F0%9F%8E%96%EF%B8%8F%3C/text%3E%3C/svg%3E") !important; }
+img[src*="flags/AL." i], img[src*="flags/PA." i] {
+  display: inline-block !important;
+  box-sizing: content-box !important;
+  width: 18px !important;
+  min-width: 18px !important;
+  max-width: none !important;
+  height: 18px !important;
+  min-height: 18px !important;
+  max-height: none !important;
+  margin: -3px 1px !important;
+  padding: 0 !important;
+  vertical-align: middle !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  background: none !important;
+  border: 0 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* 11. DRUK - jasna kartka zamiast czarnej ---------------------------------------- */
+@media print {
+  body::before, body::after, html::after, #header::after, header::after { display: none !important; }
+  html, body, header, .rr_player > td, table:has(.rr_player) th,
+  .t_table_head_container, .t_item_container, .t_item,
+  .t_item :is(.t_no, .t_name, .t_result) {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .rr_player :is(.rr_no, .rr_name, .entry_name, .t_avg, .rr_rank),
+  .t_item.win :is(.t_no, .t_name, .t_result), .t_item .t_avg {
+    color: #000 !important;
+  }
+}
+
+/* UKRYCIE REKLAM */
+ins.adsbygoogle,
+.adsbygoogle,
+article > ins,
+div:has(> ins.adsbygoogle) {
+    display: none !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
